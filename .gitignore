@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+.DS_Store
+*.log
+
+# Local Netlify folder
+.netlify
+
+# Personal content — kept OUT of the public repo, but present locally so
+# `npm run build` / `netlify deploy` still work from this machine.
+src/assets/shmuel.jpg
+content/cv.md
+content/personal.md
+api/_data/knowledge.json

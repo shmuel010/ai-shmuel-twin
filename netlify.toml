@@ -1,0 +1,26 @@
+# Netlify deploy config for the portfolio + AI-twin.
+# The Vite build produces the static site into dist/; the AI-twin brain runs as
+# a Netlify Function. The redirect maps the client's /api/ask to the function.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  # knowledge.json is committed and imported by the function (esbuild inlines it),
+  # so the build doesn't need VOYAGE_API_KEY. Re-run `npm run ingest` and redeploy
+  # when content/ changes.
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Serve the brain at /api/ask (status 200 = rewrite, not a client-visible redirect).
+[[redirects]]
+  from = "/api/ask"
+  to = "/.netlify/functions/ask"
+  status = 200
+
+# SPA fallback: let the client router handle any non-file, non-API route.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
